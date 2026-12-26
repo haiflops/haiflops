@@ -15,7 +15,7 @@ const DEV=['GTX 1080 – RTX 3080',['스팀덱','Steam Deck'],['애플 M 시리�
 const LINKS=[['YouTube','https://www.youtube.com/@haiflops'],['X','https://x.com/haiflops'],['X (日本語)','https://x.com/haiflops_jp'],['Instagram','https://www.instagram.com/haiflops/'],['Threads','https://www.threads.com/@haiflops'],['TikTok','https://www.tiktok.com/@haiflopsgames'],['Reddit','https://www.reddit.com/user/haiflops/']];
 const T=(k,e)=>`<span class="ko">${k}</span><span class="en" lang="en">${e}</span>`;
 const P=(o,i)=>T(o.ko[i],o.en[i]);
-const PRE='';
+const PRE='',IR=1;
 const META=g=>[2,3,4].filter(i=>g.ko[i]).map(i=>`<span>${g.id=='dh'&&i==4&&PRE?`<a href="${PRE}">${P(g,i)}</a>`:P(g,i)}</span>`).join('');
 const NOTE=T('컨셉 이미지','Concept art');
 const LEGAL=`<p>${T('주식회사 하이플롭스 · 대표이사 박영찬 · 사업자등록번호 542-88-04129<br>경기도 성남시 분당구 내정로173번길 11','HAIFLOPS Inc. · CEO PARK YOUNG CHAN<br>11 Naejeong-ro 173beon-gil, Bundang-gu, Seongnam-si, Gyeonggi-do, Republic of Korea')}</p>
