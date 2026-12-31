@@ -63,7 +63,7 @@ html.sw,html.sw *{touch-action:pan-x pinch-zoom}
 <section class="co" id="co"><h2><span class="ko">AI 기반 툴과 엔진을 먼저 만들고, 우리의 툴로 우리의 게임을 만듭니다.</span><span class="en">We build AI-powered tools and an engine first, then make our own games with them.</span><span class="zh" lang="zh-Hans">我们先打造 AI 工具和引擎，再用自己的工具制作自己的游戏。</span></h2><a class="mail" href="mailto:contact@haiflops.com">contact@haiflops.com</a><div class="ir" id="ir" hidden><a class="ko" href="ir/index.html">IR 자료 보기</a><a class="en" href="ir/en.html">Investor information</a><a class="en" href="ir/zh-cn.html" lang="zh-Hans">投资者信息 (简体中文)</a><a class="zh" href="ir/zh-cn.html" lang="zh-Hans">投资者信息</a><small><span class="ko">상세 자료는 메일로 문의</span><span class="en">Email us for the full deck</span><span class="zh" lang="zh-Hans">如需详细资料，请发送邮件咨询</span></small></div><nav class="sns" id="sns"></nav><button class="again" id="again"><span class="ko">거꾸로 날아 처음으로</span><span class="en">Fly back to the start</span><span class="zh" lang="zh-Hans">飞回起点</span></button></section></main><footer id="legal"></footer>
 <script src="data.js"></script><script>{
 const q=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,GAP=2600,N=GAMES.length+1;
-const COL=[[27,47,143],[20,46,120],[22,104,72],[214,84,136],[232,88,34],[10,118,134],[196,106,32],[98,40,184],[44,78,92]];
+const COL=[[27,47,143],[20,46,120],[22,104,72],[10,118,134],[214,84,136],[98,40,184],[196,106,32],[44,78,92],[232,88,34]];
 // 게임마다 카메라가 지나갈 자리(vw, vh)
 const XY=[[0,0],[34,-14],[-32,16],[30,18],[-40,10],[26,-24],[-30,20],[34,-6],[0,0]];
 // 게임마다 떠다니는 조각: 그림, 가로비, 화면 x·y(본 그림 폭·높이 기준), 깊이, 화면 크기, 기울기, 종류(f 액자 / c 아래를 흐림 / '' 그대로)
@@ -84,7 +84,7 @@ function build(){W=innerWidth;H=q('#cam').clientHeight;st=[];world.textContent='
 }
 const cv=q('#cv'),cx=cv.getContext('2d');let st=[];const COLS={3:['#ffd9a0','#fff'],5:['#ffb35c','#ff6a2b','#ffe3b0'],6:['#ff4b6b','#ffd23d','#4db8ff','#47e07a','#c77dff'],2:['#ffd3e4','#ffb0cf','#fff'],1:['#7fd0ff','#c9ecff'],4:['#ffe27a','#fff6d0'],7:['#ffc98a','#7fe5e0'],8:['#ffd23d','#8fe388','#fff']};
 function lines(v,k){const w=W,h=H,dp=Math.min(devicePixelRatio||1,1.5);if(cv.width!=w*dp|0||cv.height!=h*dp|0){cv.width=w*dp|0;cv.height=h*dp|0}cx.setTransform(dp,0,0,dp,0,0);cx.clearRect(0,0,w,h);const ox=w/2,oy=h*.43,now=performance.now()/1000;
- const born=p=>{p.a=Math.random()*6.283;p.k=Math.random()<.62?[0,1,8,2,3,4,5,6,7][k]:0;const c=COLS[p.k];p.c=c?c[Math.random()*c.length|0]:'#fff';p.s=Math.random()*6.283};
+ const born=p=>{p.a=Math.random()*6.283;p.k=Math.random()<.62?[0,1,8,4,2,6,5,7,3][k]:0;const c=COLS[p.k];p.c=c?c[Math.random()*c.length|0]:'#fff';p.s=Math.random()*6.283};
  if(!st.length)st=Array.from({length:w<800?70:150},()=>{const p={d:Math.random(),w:1+Math.random()*3};born(p);return p});
  const s=.0022+Math.min(.05,Math.abs(v)*.00011),R=Math.hypot(w,h)*.6;cx.lineCap='round';
  for(const p of st){p.d+=s*(.3+p.d)*(v<-3?-1:1);if(p.d>1.1){p.d=.04;born(p)}if(p.d<.03){p.d=1.05;born(p)}
